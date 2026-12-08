@@ -84,19 +84,14 @@ const GeneticTestingDetail = () => {
               transition={{ duration: 0.8 }}
               className="max-w-4xl mx-auto text-center"
             >
-              <div className="inline-flex items-center gap-4 sm:gap-5 bg-white rounded-2xl px-6 py-4 sm:px-8 sm:py-5 shadow-xl mb-10 text-left">
+              <div className="inline-block bg-white rounded-2xl px-6 py-4 sm:px-8 sm:py-5 shadow-xl mb-10">
                 <img
-                  src="/proxigene-x-mark.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={377}
-                  height={346}
+                  src="/Proxigene_Genomics_Division.png"
+                  alt="ProxiGene, Genomics Division of HealthSpan360"
+                  width={2095}
+                  height={390}
                   className="h-12 sm:h-16 w-auto"
                 />
-                <div>
-                  <p className="font-poppins font-bold text-charcoal-500 text-2xl sm:text-3xl leading-tight">ProxiGene</p>
-                  <p className="font-poppins text-charcoal-500/70 text-sm sm:text-base">Genomics Division of HealthSpan360</p>
-                </div>
               </div>
               <h1 className="text-5xl lg:text-6xl font-poppins font-bold mb-6">
                 Genetic <span className="bg-gradient-primary bg-clip-text text-transparent">Testing</span>
