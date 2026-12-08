@@ -88,7 +88,7 @@ const GeneticTestingDetail = () => {
                 <img
                   src="/Proxigene_Genomics_Division.png"
                   alt="ProxiGene, Genomics Division of HealthSpan360"
-                  width={2096}
+                  width={2095}
                   height={390}
                   className="h-12 sm:h-16 w-auto"
                 />
