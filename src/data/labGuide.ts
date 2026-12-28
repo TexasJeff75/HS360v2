@@ -206,3 +206,90 @@ export const ORDER_TO_RESULT = [
   { title: 'Test', copy: 'Run on the validated platform for its discipline.' },
   { title: 'Report', copy: 'Reviewed, released, and returned in StratusDX.' },
 ];
+
+export const PCR_FEATURES = [
+  { title: 'Finds genetic material', copy: 'PCR detects the DNA or RNA of each organism on the panel, whether or not it would grow in culture.' },
+  { title: 'Many targets at once', copy: 'Each panel tests for 13 to 44 targets in a single run from one specimen.' },
+  { title: 'Semi-quantitative results', copy: 'Each target reports as Detected (High, Medium, or Low) or Not Detected.' },
+  { title: '7-day stability', copy: 'Molecular specimens are stable for 7 days refrigerated from collection.' },
+];
+
+export const AMR_GENES = {
+  utiWound: 'CTX (ESBL) \u00B7 DfrA (trimethoprim) \u00B7 KPC (carbapenemase) \u00B7 NDM (carbapenemase) \u00B7 mecA (MRSA) \u00B7 mecC (MRSA) \u00B7 QNR (fluoroquinolone) \u00B7 Sul1 (sulfonamide) \u00B7 Sul2 (sulfonamide) \u00B7 VanA (VRE) \u00B7 VanB (VRE)',
+  respiratory: 'mecA (MRSA)',
+};
+
+export const TOX_CLASSES = {
+  urine: ['Opioids and metabolites', 'Opioid antagonists', 'Benzodiazepines', 'Sleep aids / Z-drugs', 'Gabapentinoids', 'Muscle relaxants', 'Stimulants', 'Antidepressants (TCAs)', 'Dissociatives', 'Cocaine and cannabinoids', 'Nicotine, kratom, xylazine'],
+  oral: ['Opioids and metabolites', 'Nitazenes (novel synthetic opioids)', 'Benzodiazepines', 'Sleep aids / Z-drugs', 'Gabapentinoids', 'Anticonvulsants', 'Muscle relaxants', 'Stimulants', 'Cocaine', 'Antidepressants (TCAs and others)', 'Antipsychotics', 'Antihistamines and antitussives', 'Dissociatives', 'Nicotine, kratom, buspirone'],
+};
+
+export const LAB_FIRST = [
+  { title: 'Validated methods', copy: 'Every test runs on the validated platform for its discipline, from chemistry analyzers to PCR, LC-MS/MS, and microarray.' },
+  { title: 'Two tubes for blood', copy: 'A gold SST and a lavender EDTA tube cover the whole blood menu, so one venipuncture usually covers the order.' },
+  { title: 'Reference ranges on every result', copy: 'The laboratory\u2019s reference interval prints beside every result, with population-specific ranges in the notes.' },
+  { title: 'Critical values called', copy: 'Results in the critical range are flagged and phoned to the practice right away, and the call is documented on the report.' },
+];
+
+export const REPORT_KEY = [
+  { n: 1, title: 'Header', copy: 'Accession number and the collected, received, and requisitioned date and time.' },
+  { n: 2, title: 'Panel', copy: 'Results are grouped under the panel or test that was ordered.' },
+  { n: 3, title: 'Sample type', copy: 'The specimen and tube the result was run on.' },
+  { n: 4, title: 'Reference range', copy: 'The laboratory\u2019s reference interval, printed beside every result.' },
+  { n: 5, title: 'Flag', copy: 'Low or High when a result falls outside the reference range.' },
+  { n: 6, title: 'Result notes', copy: 'Population-specific ranges and method notes print under the result.' },
+  { n: 7, title: 'Calculated results', copy: 'Ratios and indices show "Calc" and are built from measured results on the same report.' },
+  { n: 8, title: 'Critical values', copy: 'Flagged, phoned to the practice right away, and documented on the report.' },
+  { n: 9, title: 'Footer', copy: 'Performing laboratory CLIA number, medical director, accession, and page count.' },
+];
+
+export const ALLERGY = {
+  summary:
+    'The ALEX\u00B3 Allergy Xplorer is an ELISA-based multiplex nanobead assay. Allergen extracts and purified and recombinant components are coupled to nanoparticles, so one serum specimen reports specific IgE (sIgE) to 300 allergens across every major type I allergen source, plus total IgE (tIgE). A standard CCD inhibition step is included, and the Hom s LF marker reports cross-reactive carbohydrate reactivity.',
+  reporting: [
+    { result: 'Specific IgE', sub: 'sIgE, per allergen', units: 'kUA/l', range: '0.3 \u2013 50 (quantitative)', notes: 'Cut-off 0.3 kUA/l. Results are grouped by allergen category.' },
+    { result: 'Total IgE', sub: 'tIgE', units: 'kU/l', range: '2 \u2013 1000 quantitative; 1001 \u2013 2500 semi-quantitative', notes: 'Children under 2 years may have total IgE below the limit of detection.' },
+    { result: 'CCD marker', sub: 'Hom s LF', units: 'Reactivity status', range: 'Reported with every panel', notes: 'Flags cross-reactive carbohydrate determinant reactivity.' },
+  ],
+  specimen: [
+    'Serum only, collected in a gold SST and centrifuged at the clinic.',
+    'Short term: refrigerate at 2\u20138\u00B0C, stable up to 7 days.',
+    'Longer storage: aliquot the serum into a pour-off tube and freeze at \u221220\u00B0C.',
+    'Ship cooled or on ice. Avoid repeated freeze/thaw cycles.',
+  ],
+  requisition: [
+    'Mark whether the patient is under 2 years old.',
+    'Record allergy history: known conditions, suspected triggers, most recent reaction, severity, and family history.',
+    'Antihistamines do not affect results; patients may keep taking them through collection.',
+    'Document anti-IgE biologics (such as omalizumab) and active venom or aeroallergen immunotherapy, which can influence results.',
+  ],
+  categories: [
+    { title: 'Tree pollens', icon: '\u{1F333}', examples: 'Birch, alder, hazel, oak, beech, olive, ash, plane, cypress, cedar, tree of heaven, paper mulberry', gradient: 'from-lime-500 to-green-600' },
+    { title: 'Grass pollens', icon: '\u{1F33E}', examples: 'Timothy, Bermuda, ryegrass, meadow, cocksfoot, Bahia, Johnson, reed', gradient: 'from-green-500 to-emerald-500' },
+    { title: 'Weed pollens', icon: '\u{1F33F}', examples: 'Ragweed, mugwort, plantain, pellitory, lamb\u2019s quarters, Russian thistle, nettle, pigweed', gradient: 'from-yellow-500 to-green-500' },
+    { title: 'Dust and storage mites', icon: '\u{1F52C}', examples: 'D. pteronyssinus, D. farinae, Blomia, Acarus, Tyrophagus, Lepidoglyphus, Glycyphagus', gradient: 'from-blue-500 to-cyan-500' },
+    { title: 'Animal dander and epithelia', icon: '\u{1F415}', examples: 'Cat, dog, horse, cow, sheep, goat, rabbit, mouse, rat, hamster, guinea pig', gradient: 'from-orange-500 to-amber-500' },
+    { title: 'Molds and fungi', icon: '\u{1F344}', examples: 'Alternaria, Aspergillus, Cladosporium, Penicillium, Malassezia', gradient: 'from-stone-500 to-stone-700' },
+    { title: 'Insect venoms', icon: '\u{1F41D}', examples: 'Honeybee, yellow jacket, hornet, wasp, paper wasp, fire ant', gradient: 'from-yellow-500 to-amber-600' },
+    { title: 'Peanut, tree nuts, seeds', icon: '\u{1F95C}', examples: 'Peanut, hazelnut, walnut, almond, cashew, pistachio, Brazil nut, macadamia, pecan, sesame, sunflower, poppy, pine nut, coconut', gradient: 'from-amber-600 to-orange-700' },
+    { title: 'Grains and cereals', icon: '\u{1F33D}', examples: 'Wheat (gliadin, \u03C9-5 gliadin), rye, barley, oat, rice, corn, buckwheat, quinoa', gradient: 'from-yellow-400 to-amber-500' },
+    { title: 'Milk and egg', icon: '\u{1F95B}', examples: 'Cow milk (casein, whey), goat, sheep, and horse milk; chicken egg (white, yolk, ovomucoid)', gradient: 'from-sky-400 to-blue-500' },
+    { title: 'Meat and poultry', icon: '\u{1F357}', examples: 'Beef, pork, lamb, chicken, turkey, \u03B1-Gal', gradient: 'from-red-500 to-rose-600' },
+    { title: 'Fish and shellfish', icon: '\u{1F990}', examples: 'Cod, salmon, tuna, mackerel, herring, swordfish, carp, ray, shrimp, prawn, lobster, crab, oyster, scallop, squid, Anisakis', gradient: 'from-cyan-500 to-teal-600' },
+    { title: 'Fruits', icon: '\u{1F34E}', examples: 'Apple, peach, cherry, kiwi, banana, melon, mango, papaya, strawberry, fig, grape, pear, avocado', gradient: 'from-pink-500 to-rose-500' },
+    { title: 'Vegetables and legumes', icon: '\u{1F955}', examples: 'Soybean, lupine, lentil, chickpea, pea, kidney bean, celery, carrot, tomato, potato, spinach, onion, pumpkin', gradient: 'from-emerald-500 to-green-700' },
+    { title: 'Spices, latex, and other', icon: '\u{1F9E4}', examples: 'Mustard, garlic, anise, parsley, latex, CCD; cannabis, weeping fig, cockroach, pigeon tick, cricket, locust, mealworm', gradient: 'from-slate-500 to-gray-700' },
+  ],
+};
+
+export const PGX_REPORTING = {
+  levels: [
+    { label: 'Major', action: 'Consider alternate drug', className: 'bg-red-800' },
+    { label: 'Major', action: 'Consider alternate dosing', className: 'bg-red-500' },
+    { label: 'Moderate', action: 'Consider alternate dosing', className: 'bg-orange-500' },
+    { label: 'No action', action: 'Currently detected', className: 'bg-indigo-600' },
+  ],
+  sections: 'The report opens with a Clinician Action Summary of drug-gene interactions by severity, followed by a Detailed Therapeutic Assessment for each drug category, a Test Details Summary of each gene\u2019s genotype and predicted phenotype, and the full list of reported genes and alleles. Each interaction cites its CPIC and PharmGKB level of evidence. A gene that cannot be called is reported as "Test failed / Unknown".',
+  method: 'The panel runs on the Axiom\u2122 PangenomiX Array on the GeneTitan\u2122 Multi-Channel Instrument (Thermo Fisher Scientific), using DNA extracted from a buccal swab. The array interrogates more than 800,000 SNPs and indels, including drug-metabolizing enzymes, drug transporters, and HLA loci. Star-allele and phenotype assignments follow CPIC, DPWG, FDA, and PharmGKB guidance with PharmVar nomenclature.',
+  specimen: 'Buccal swab with a Copan 4N6FLOQSwab\u2122 in its active drying tube. Room temperature, never refrigerated; stable 14 days. Genotype does not change, so the test is ordered once.',
+};

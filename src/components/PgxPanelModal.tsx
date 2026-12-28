@@ -8,6 +8,7 @@ import {
   PGX_HEADLINE_FIGURES, PGX_GENE_GROUPS, PGX_DECISION_FEATURES, PGX_BENEFITS, PGX_SPECIALTIES,
   PGX_CLIA_NUMBER, PGX_ORDERS_EMAIL,
 } from '../data/pgx';
+import { PGX_REPORTING } from '../data/labGuide';
 
 const FEATURE_ICONS: Record<(typeof PGX_DECISION_FEATURES)[number]['key'], React.ReactNode> = {
   summary: <LayoutDashboard className="h-5 w-5" />,
@@ -88,7 +89,7 @@ const PgxPanelModal = ({ onClose }: PgxPanelModalProps) => {
           </dl>
 
           <section>
-            <SectionHeading eyebrow="Comprehensive Coverage" title="34 pharmacogenes, HLA loci & pharmacodynamic markers" />
+            <SectionHeading eyebrow="Comprehensive Coverage" title="35 genes, including HLA-A and HLA-B, in one test" />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {PGX_GENE_GROUPS.map((group) => (
                 <div key={group.name}>
@@ -127,6 +128,33 @@ const PgxPanelModal = ({ onClose }: PgxPanelModalProps) => {
                   </div>
                 </div>
               ))}
+            </div>
+          </section>
+
+          <section>
+            <SectionHeading eyebrow="How Results Are Reported" title="Four action levels, most urgent first" />
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              {PGX_REPORTING.levels.map((level) => (
+                <div key={level.label + level.action} className={`${level.className} text-white rounded-xl p-4`}>
+                  <p className="font-poppins font-bold text-lg">{level.label}</p>
+                  <p className="text-sm font-inter text-white/90">{level.action}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-gray-600 font-inter text-sm leading-relaxed">{PGX_REPORTING.sections}</p>
+          </section>
+
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="border border-gray-200 rounded-xl p-5">
+              <h4 className="font-poppins font-semibold text-gray-900 mb-2">Method</h4>
+              <p className="text-gray-600 font-inter text-sm leading-relaxed">{PGX_REPORTING.method}</p>
+            </div>
+            <div className="border border-gray-200 border-l-4 border-l-orange-500 rounded-xl p-5 bg-orange-50/40">
+              <h4 className="font-poppins font-semibold text-gray-900 mb-2">Specimen</h4>
+              <p className="text-gray-700 font-inter text-sm leading-relaxed">{PGX_REPORTING.specimen}</p>
+              <Link to="/providers/specimen-collection" className="mt-3 inline-flex items-center gap-1 text-sm font-poppins font-medium text-magenta-600 hover:text-magenta-700">
+                Buccal swab steps <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </section>
 
