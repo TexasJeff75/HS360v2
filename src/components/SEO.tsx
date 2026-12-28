@@ -14,7 +14,7 @@ const SEO: React.FC<SEOProps> = ({
   title = 'HealthSpan360 - Turning Insight Into Impact',
   description = 'HealthSpan360 integrates peptide science, genetic insights, and advanced laboratory testing to help providers and patients achieve better health outcomes. Professional wellness and diagnostics solutions for licensed healthcare providers.',
   keywords = 'peptides, genetic testing, micronutrient testing, wellness diagnostics, longevity lab, functional medicine testing, HealthSpan360, healthcare providers, precision medicine, personalized medicine',
-  ogImage = '/Logo_web.webp',
+  ogImage = '/logo.png',
   ogType = 'website',
   canonical
 }) => {
