@@ -57,7 +57,7 @@ const AT_THE_CLINIC = [
       'Break the stem at the breakpoint into the transport media tube.',
       'Confirm the swab is inside the tube before capping.',
       'Label with name, DOB, specimen type and source, date and time.',
-      'Refrigerate until courier pickup.',
+      'Refrigerate until courier pickup. No cold pack is needed for shipping.',
     ],
     note: 'Exceptions: UTI uses urine in the gray-top boric acid tube; GI uses a FecalSwab\u00AE labeled "GI swab"; Nail / Fungal uses clippings or scrapings in a sealed container.',
   },
@@ -226,8 +226,9 @@ const SpecimenCollection = () => (
           <div className="mt-4 flex gap-3 rounded-xl border-l-4 border-orange-500 bg-orange-50 px-5 py-4">
             <AlertTriangle className="h-5 w-5 flex-none text-orange-600" aria-hidden="true" />
             <p className="text-sm font-inter text-gray-700">
-              <strong>PGx swabs are the one exception to cold shipping.</strong> Keep them at room temperature from collection
-              to pickup, and pack them apart from ice.
+              <strong>Three temperature rules.</strong> Blood ships on ice and toxicology ships with cool packs. PCR specimens are
+              refrigerated until shipping but need no cold pack. PGx swabs are never refrigerated: keep them at room temperature
+              and pack them apart from ice.
             </p>
           </div>
         </section>
@@ -276,7 +277,7 @@ const SpecimenCollection = () => (
             </div>
             <ul className="mt-4 space-y-2 text-sm font-inter text-gray-700 list-disc pl-5">
               <li>Capped, labeled tubes in a sealed biohazard bag. No needles or sharps.</li>
-              <li>Cold specimens with ice or cool packs; PGx swabs at room temperature.</li>
+              <li>Blood on ice and toxicology with cool packs. PCR specimens need no cold pack; PGx swabs stay at room temperature.</li>
               <li>Bags in the insulated shipping bag with the manifest on top, sealed in the labeled carton.</li>
               <li>Requisitions in the outside pocket of the box for your standing courier pickup.</li>
             </ul>
