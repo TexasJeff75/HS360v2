@@ -4,138 +4,12 @@ import { TestTube2, CheckCircle, ArrowRight, ChevronDown, Shield, Microscope, Ac
 import { Link } from 'react-router-dom';
 import CalendlySection from '../../components/CalendlySection';
 import SEO from '../../components/SEO';
+import { ALLERGY } from '../../data/labGuide';
 
 const AllergyTestingDetail = () => {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
-  const allergenCategories = [
-    {
-      title: "Grass Pollen",
-      icon: "🌾",
-      count: 11,
-      examples: ["Timothy grass", "Bermuda grass", "Common reed", "Rye pollen"],
-      gradient: "from-green-500 to-emerald-500"
-    },
-    {
-      title: "Tree Pollen",
-      icon: "🌳",
-      count: 21,
-      examples: ["Birch", "Oak", "Olive", "Cypress", "Ash", "Alder"],
-      gradient: "from-lime-500 to-green-600"
-    },
-    {
-      title: "Weed Pollen",
-      icon: "🌿",
-      count: 17,
-      examples: ["Ragweed", "Mugwort", "Wall pellitory", "Russian thistle"],
-      gradient: "from-yellow-500 to-green-500"
-    },
-    {
-      title: "Mites",
-      icon: "🔬",
-      count: 22,
-      examples: ["House dust mites", "Storage mites", "Tropical mites"],
-      gradient: "from-blue-500 to-cyan-500"
-    },
-    {
-      title: "Animals",
-      icon: "🐕",
-      count: 25,
-      examples: ["Cat", "Dog", "Horse", "Rabbit", "Mouse", "Guinea pig"],
-      gradient: "from-orange-500 to-amber-500"
-    },
-    {
-      title: "Microorganisms",
-      icon: "🦠",
-      count: 14,
-      examples: ["Alternaria", "Aspergillus", "Cladosporium", "Penicillium"],
-      gradient: "from-teal-500 to-cyan-600"
-    },
-    {
-      title: "Insects & Venoms",
-      icon: "🐝",
-      count: 19,
-      examples: ["Honeybee", "Wasp", "Cockroach", "Fire ant"],
-      gradient: "from-yellow-400 to-amber-600"
-    },
-    {
-      title: "Fruits",
-      icon: "🍎",
-      count: 21,
-      examples: ["Apple", "Peach", "Kiwi", "Banana", "Strawberry", "Mango"],
-      gradient: "from-red-500 to-pink-500"
-    },
-    {
-      title: "Grains",
-      icon: "🌾",
-      count: 16,
-      examples: ["Wheat", "Barley", "Rye", "Oat", "Corn"],
-      gradient: "from-amber-600 to-yellow-600"
-    },
-    {
-      title: "Legumes",
-      icon: "🥜",
-      count: 18,
-      examples: ["Peanut", "Soy", "Lentil", "Pea", "Chickpea"],
-      gradient: "from-amber-700 to-orange-700"
-    },
-    {
-      title: "Nuts & Seeds",
-      icon: "🌰",
-      count: 35,
-      examples: ["Hazelnut", "Walnut", "Cashew", "Almond", "Sesame", "Pistachio"],
-      gradient: "from-stone-600 to-amber-800"
-    },
-    {
-      title: "Spices",
-      icon: "🌶️",
-      count: 2,
-      examples: ["Mustard"],
-      gradient: "from-red-600 to-orange-600"
-    },
-    {
-      title: "Vegetables",
-      icon: "🥕",
-      count: 9,
-      examples: ["Celery", "Tomato", "Potato", "Garlic", "Onion"],
-      gradient: "from-green-600 to-lime-600"
-    },
-    {
-      title: "Egg",
-      icon: "🥚",
-      count: 7,
-      examples: ["Egg white proteins", "Egg yolk proteins"],
-      gradient: "from-yellow-200 to-amber-300"
-    },
-    {
-      title: "Milk",
-      icon: "🥛",
-      count: 12,
-      examples: ["Cow's milk", "Goat's milk", "Sheep's milk", "Camel's milk"],
-      gradient: "from-blue-200 to-cyan-300"
-    },
-    {
-      title: "Seafood",
-      icon: "🦐",
-      count: 30,
-      examples: ["Shrimp", "Cod", "Salmon", "Tuna", "Crab", "Squid"],
-      gradient: "from-blue-600 to-indigo-600"
-    },
-    {
-      title: "Meat",
-      icon: "🥩",
-      count: 13,
-      examples: ["Beef", "Pork", "Chicken", "Lamb", "Turkey"],
-      gradient: "from-red-700 to-rose-800"
-    },
-    {
-      title: "Others",
-      icon: "⚡",
-      count: 8,
-      examples: ["Latex", "Weeping fig"],
-      gradient: "from-slate-600 to-gray-700"
-    }
-  ];
+  const allergenCategories = ALLERGY.categories;
 
   const testingFeatures = [
     {
@@ -151,32 +25,32 @@ const AllergyTestingDetail = () => {
     {
       icon: <TestTube2 className="h-8 w-8" />,
       title: "Blood Sample Testing",
-      description: "Simple blood draw for comprehensive allergen screening"
+      description: "One gold-top SST serum specimen, centrifuged at the clinic"
     },
     {
       icon: <Shield className="h-8 w-8" />,
-      title: "Clinical-Grade Accuracy",
-      description: "MacroArray Diagnostics ALEX3 technology for precise results"
+      title: "Validated Platform",
+      description: "Run on the MADx MAX 45k platform with a standard CCD inhibition step"
     }
   ];
 
   const benefits = [
-    "Personalized allergy treatment plans",
-    "Precise allergen identification",
-    "Reduced trial and error in management",
-    "Comprehensive environmental coverage",
-    "Complete food allergen panel",
-    "Molecular-level diagnostics",
-    "Cross-reactivity insights",
-    "Improved patient outcomes"
+    "300 allergens from one serum specimen",
+    "Specific IgE plus total IgE",
+    "Allergen extracts and molecular components",
+    "CCD marker flags cross-reactivity",
+    "Environmental and food allergens in one test",
+    "Antihistamines do not affect results",
+    "Results grouped by allergen category",
+    "Quantitative sIgE from 0.3 to 50 kUA/l"
   ];
 
   return (
     <>
       <SEO
         title="Allergy Testing - ALEX3 Panel - HealthSpan360"
-        description="Comprehensive allergy testing with ALEX3 panel testing 295+ allergens including environmental and food allergens using molecular and extract-based IgE antibody detection."
-        keywords="allergy testing, ALEX3, allergen panel, IgE testing, food allergies, environmental allergies, molecular diagnostics, comprehensive allergy testing, 295 allergens"
+        description="Comprehensive allergy testing with the ALEX³ panel: specific IgE to 300 allergens plus total IgE including environmental and food allergens using molecular and extract-based IgE antibody detection."
+        keywords="allergy testing, ALEX3, allergen panel, IgE testing, food allergies, environmental allergies, molecular diagnostics, comprehensive allergy testing, 300 allergens"
       />
       <div className="pt-20">
         <section className="bg-gradient-dark text-off-white py-24 relative overflow-hidden">
@@ -195,10 +69,10 @@ const AllergyTestingDetail = () => {
                 Allergy <span className="bg-gradient-to-r from-amber-400 to-yellow-400 bg-clip-text text-transparent">Testing</span>
               </h1>
               <p className="text-xl lg:text-2xl text-cool-gray font-inter leading-relaxed mb-8">
-                ALEX3 Comprehensive Allergen Panel - Testing 295+ Environmental and Food Allergens
+                ALEX³ Allergy Xplorer: specific IgE to 300 environmental and food allergens, plus total IgE, from one serum specimen
               </p>
               <div className="inline-flex items-center bg-white/10 backdrop-blur px-6 py-3 rounded-full">
-                <span className="text-amber-300 font-poppins font-bold text-lg">295+ Allergens Tested</span>
+                <span className="text-amber-300 font-poppins font-bold text-lg">300 Allergens Tested</span>
               </div>
             </motion.div>
           </div>
@@ -214,11 +88,10 @@ const AllergyTestingDetail = () => {
               className="text-center mb-16"
             >
               <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-gray-900 mb-6">
-                About <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">ALEX3</span>
+                About <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">ALEX³</span>
               </h2>
               <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
-                The ALEX3 Allergy Xplorer is one of the most comprehensive allergy testing panels available,
-                analyzing over 295 allergen extracts and molecular components using advanced microarray technology.
+                {ALLERGY.summary} <strong>Ordered as the complete panel only; individual allergens cannot be ordered.</strong>
               </p>
             </motion.div>
 
@@ -256,7 +129,7 @@ const AllergyTestingDetail = () => {
                 Allergen <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">Categories</span>
               </h2>
               <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
-                Comprehensive testing across 18 major allergen categories
+                Sources and components across 15 categories. A source can appear in more than one category.
               </p>
             </motion.div>
 
@@ -279,7 +152,7 @@ const AllergyTestingDetail = () => {
                         <span className="text-4xl">{category.icon}</span>
                         <div>
                           <h3 className="text-xl font-poppins font-bold text-white">{category.title}</h3>
-                          <p className="text-white/90 font-inter text-sm">{category.count} allergens</p>
+                          <p className="text-white/90 font-inter text-sm">Tap to see sources</p>
                         </div>
                       </div>
                       <motion.div
@@ -300,15 +173,8 @@ const AllergyTestingDetail = () => {
                         className="overflow-hidden"
                       >
                         <div className="p-6 bg-gradient-to-br from-gray-50 to-white">
-                          <h4 className="font-poppins font-semibold text-gray-700 mb-3 text-sm">Examples include:</h4>
-                          <ul className="space-y-2">
-                            {category.examples.map((example, idx) => (
-                              <li key={idx} className="flex items-center space-x-2">
-                                <CheckCircle className="h-4 w-4 text-green-500 flex-shrink-0" />
-                                <span className="text-gray-600 font-inter text-sm">{example}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          <h4 className="font-poppins font-semibold text-gray-700 mb-3 text-sm">Sources on the array include:</h4>
+                          <p className="text-gray-600 font-inter text-sm leading-relaxed">{category.examples}</p>
                         </div>
                       </motion.div>
                     )}
@@ -332,7 +198,7 @@ const AllergyTestingDetail = () => {
                 Clinical Benefits
               </h2>
               <p className="text-xl text-white/90 font-inter max-w-3xl mx-auto">
-                Comprehensive allergen profiling for improved patient management
+                What one ALEX³ panel gives the ordering provider
               </p>
             </motion.div>
 
@@ -356,6 +222,71 @@ const AllergyTestingDetail = () => {
           </div>
         </section>
 
+        <section className="py-24 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-center mb-12"
+            >
+              <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-gray-900 mb-6">
+                How Results Are <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">Reported</span>
+              </h2>
+            </motion.div>
+            <div className="overflow-x-auto rounded-2xl ring-1 ring-gray-200 shadow-sm">
+              <table className="min-w-full text-left text-sm font-inter">
+                <thead className="bg-charcoal-500 text-white">
+                  <tr>
+                    {['Result', 'Units', 'Measuring range', 'Notes'].map((h) => (
+                      <th key={h} scope="col" className="px-5 py-3 font-poppins font-semibold text-xs uppercase tracking-wider">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 bg-white">
+                  {ALLERGY.reporting.map((r) => (
+                    <tr key={r.result}>
+                      <th scope="row" className="px-5 py-4 align-top">
+                        <span className="block font-poppins font-semibold text-gray-900">{r.result}</span>
+                        <span className="text-xs text-gray-500">{r.sub}</span>
+                      </th>
+                      <td className="px-5 py-4 align-top text-gray-700">{r.units}</td>
+                      <td className="px-5 py-4 align-top text-gray-700">{r.range}</td>
+                      <td className="px-5 py-4 align-top text-gray-700">{r.notes}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                { title: 'Specimen and storage', items: ALLERGY.specimen, border: 'border-amber-500' },
+                { title: 'Complete the requisition', items: ALLERGY.requisition, border: 'border-orange-500' },
+              ].map((card) => (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true }}
+                  className={`rounded-2xl border-l-4 ${card.border} bg-amber-50/40 p-6`}
+                >
+                  <h3 className="text-xl font-poppins font-bold text-gray-900 mb-4">{card.title}</h3>
+                  <ul className="space-y-3">
+                    {card.items.map((item) => (
+                      <li key={item} className="flex items-start space-x-3">
+                        <CheckCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-700 font-inter text-sm">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="py-24 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
@@ -369,16 +300,16 @@ const AllergyTestingDetail = () => {
                 Testing <span className="bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">Process</span>
               </h2>
               <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
-                Simple blood test with comprehensive results
+                One serum specimen, from the clinic to the report
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               {[
-                { step: 1, title: "Sample Collection", description: "Simple blood draw at any certified collection site" },
-                { step: 2, title: "Laboratory Analysis", description: "ALEX3 microarray technology detects IgE antibodies" },
-                { step: 3, title: "Molecular Profiling", description: "Both extracts and molecular components analyzed" },
-                { step: 4, title: "Detailed Report", description: "Comprehensive results with clinical recommendations" }
+                { step: 1, title: "Collect", description: "Draw a gold SST, let it clot, and centrifuge it at the clinic" },
+                { step: 2, title: "Ship", description: "Refrigerate and ship cooled or on ice, with allergy history on the requisition" },
+                { step: 3, title: "Test", description: "Specific IgE to 300 allergens and total IgE on the ALEX³ array" },
+                { step: 4, title: "Report", description: "Results grouped by allergen category, returned in StratusDX for the ordering provider to interpret" }
               ].map((item, index) => (
                 <motion.div
                   key={item.step}
@@ -405,15 +336,15 @@ const AllergyTestingDetail = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
                   <h2 className="text-3xl lg:text-4xl font-poppins font-bold text-gray-900 mb-6">
-                    What Sets ALEX3 Apart?
+                    What Sets ALEX³ Apart?
                   </h2>
                   <div className="space-y-4">
                     {[
                       "Tests both allergen extracts and molecular components",
                       "Identifies primary sensitizations vs. cross-reactivities",
                       "Covers environmental and food allergens in one test",
-                      "Uses MacroArray Diagnostics advanced microarray technology",
-                      "Provides actionable clinical insights for treatment"
+                      "Runs on the MADx MAX 45k platform",
+                      "Gives the ordering provider a full sensitization profile in one report"
                     ].map((point, idx) => (
                       <div key={idx} className="flex items-start space-x-3">
                         <CheckCircle className="h-6 w-6 text-amber-600 flex-shrink-0 mt-1" />
@@ -428,7 +359,7 @@ const AllergyTestingDetail = () => {
                       <TestTube2 className="h-10 w-10 text-white" />
                     </div>
                     <h3 className="text-2xl font-poppins font-bold text-gray-900 mb-2">Ready to Test?</h3>
-                    <p className="text-gray-600 font-inter">Schedule a consultation to learn more about ALEX3 testing</p>
+                    <p className="text-gray-600 font-inter">Schedule a consultation to learn more about ALEX³ testing</p>
                   </div>
                   <Link
                     to="/contact"

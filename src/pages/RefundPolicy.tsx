@@ -246,7 +246,7 @@ const RefundPolicy = () => {
                   <h4 className="font-poppins font-semibold text-gray-900 mb-3">Return Address:</h4>
                   <div className="text-gray-700 font-inter">
                     <p>HealthSpan360 LLC</p>
-                    <p>16922 Telge Rd., Suite 2</p>
+                    <p>16922 Telge Rd., Suite 2K</p>
                     <p>Cypress, TX 77429</p>
                   </div>
                 </div>

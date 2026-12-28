@@ -13,6 +13,7 @@ const Header = () => {
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About' },
     { path: '/services', label: 'Services' },
+    { path: '/test-menu', label: 'Test Menu' },
     { path: '/providers', label: 'For Providers' },
     { path: '/patients', label: 'For Patients' },
     { path: '/contact', label: 'Contact' },

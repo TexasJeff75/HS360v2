@@ -40,7 +40,7 @@ const GeneticTestingDetail = () => {
       icon: <Brain className="h-8 w-8" />,
       title: "Pharmacogenomics Panel",
       description: "Genotype-guided prescribing intelligence, delivered as clinical action — not raw data",
-      markers: "34 genes, HLA & PD markers across 14 therapeutic areas",
+      markers: "35 genes, including HLA-A and HLA-B, across 14 drug categories",
       applications: ["Drug and dose selection", "HLA-linked hypersensitivity risk", "CPIC-aligned alternatives"]
     },
     {

@@ -19,6 +19,8 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 const Contact = lazy(() => import('./pages/Contact'));
+const TestMenu = lazy(() => import('./pages/TestMenu'));
+const SpecimenCollection = lazy(() => import('./pages/SpecimenCollection'));
 
 function App() {
   return (
@@ -37,6 +39,8 @@ function App() {
               <Route path="/services/clinical-lab-services" element={<ClinicalLabServicesDetail />} />
               <Route path="/services/allergy-testing" element={<AllergyTestingDetail />} />
               <Route path="/providers" element={<ForProviders />} />
+              <Route path="/providers/specimen-collection" element={<SpecimenCollection />} />
+              <Route path="/test-menu" element={<TestMenu />} />
               <Route path="/patients" element={<ForPatients />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<TermsOfService />} />

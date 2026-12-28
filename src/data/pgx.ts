@@ -1,5 +1,5 @@
 export const PGX_HEADLINE_FIGURES = [
-  { value: '34', label: 'Genes, HLA & PD markers' },
+  { value: '35', label: 'Genes, including HLA-A and HLA-B' },
   { value: '14', label: 'Therapeutic areas' },
   { value: 'CPIC', label: 'DPWG · FDA · PharmGKB aligned' },
 ];
@@ -7,14 +7,14 @@ export const PGX_HEADLINE_FIGURES = [
 export const PGX_GENE_GROUPS = [
   {
     name: 'Phase I Metabolism',
-    genes: ['CYP2D6', 'CYP2C19', 'CYP2C9', 'CYP3A4', 'CYP3A5', 'CYP2C8', 'CYP2B6', 'CYP2E1', 'CYP4F2'],
+    genes: ['CYP2D6', 'CYP2C19', 'CYP2C9', 'CYP2C cluster', 'CYP3A4', 'CYP3A5', 'CYP3A7', 'CYP2C8', 'CYP2B6', 'CYP2E1', 'CYP4F2'],
   },
   {
     name: 'Phase II Metabolism',
     genes: ['UGT1A1', 'UGT2B7', 'TPMT', 'NUDT15', 'NAT2', 'DPYD', 'GSTM1', 'GSTP1'],
   },
-  { name: 'Transporters', genes: ['SLCO1B1', 'ABCG2'] },
-  { name: 'HLA / Immune', genes: ['HLA-B*57:01', 'HLA-B*58:01', 'HLA-B*15:02', 'HLA-A*31:01'] },
+  { name: 'Transporters', genes: ['SLCO1B1', 'ABCG2', 'SLC6A4'] },
+  { name: 'HLA / Immune', genes: ['HLA-A (*31:01)', 'HLA-B (*15:02, *57:01, *58:01)'] },
   { name: 'Pharmacodynamic', genes: ['COMT', 'OPRM1', 'HTR2A', 'IFNL3', 'VKORC1'] },
   { name: 'Other Clinical', genes: ['CFTR', 'G6PD', 'RYR1', 'CACNA1S', 'F2', 'F5'] },
 ];

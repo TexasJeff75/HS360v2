@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.healthspan360.com/sitemap.xml
+Sitemap: https://hs360.co/sitemap.xml

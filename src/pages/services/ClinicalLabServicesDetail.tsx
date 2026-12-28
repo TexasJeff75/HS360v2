@@ -1,317 +1,389 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Users, Activity, Shield, Microscope, TestTube2, Beaker, CheckCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Microscope,
+  FlaskConical,
+  TestTube2,
+  Target,
+  Layers,
+  Gauge,
+  Snowflake,
+  ShieldCheck,
+  CheckCircle,
+  ClipboardList,
+} from 'lucide-react';
 import CalendlySection from '../../components/CalendlySection';
+import SEO from '../../components/SEO';
+import { fadeUp } from '../../lib/motion';
+import {
+  AMR_GENES,
+  CLINICAL_SECTIONS,
+  LAB_FACTS,
+  LAB_FIRST,
+  LAB_STATS,
+  ORDER_TO_RESULT,
+  PCR_FEATURES,
+  PCR_PANELS,
+  REPORT_KEY,
+  TOX_CLASSES,
+  TOXICOLOGY,
+} from '../../data/labGuide';
 
-const ClinicalLabServicesDetail = () => {
-  const labServices = [
-    {
-      icon: <Microscope className="h-8 w-8" />,
-      title: "Molecular Diagnostics",
-      description: "Advanced PCR and sequencing technologies for precise diagnostics",
-      tests: ["PCR Testing", "qRT-PCR", "Next-Gen Sequencing", "Genotyping"],
-      turnaround: "2-5 days"
-    },
-    {
-      icon: <TestTube2 className="h-8 w-8" />,
-      title: "Toxicology Screening",
-      description: "Comprehensive drug testing and toxicology panels",
-      tests: ["Urine Drug Screening", "Hair Testing", "Oral Fluid Testing", "Blood Alcohol"],
-      turnaround: "1-3 days"
-    },
-    {
-      icon: <Beaker className="h-8 w-8" />,
-      title: "Infectious Disease Testing",
-      description: "Rapid and accurate pathogen detection and identification",
-      tests: ["Bacterial Cultures", "Viral PCR", "Parasitology", "Antimicrobial Susceptibility"],
-      turnaround: "1-7 days"
-    },
-    {
-      icon: <Activity className="h-8 w-8" />,
-      title: "Specialty Biomarkers",
-      description: "Advanced biomarker analysis for specialized clinical needs",
-      tests: ["Cardiac Markers", "Tumor Markers", "Endocrine Panels", "Autoimmune Markers"],
-      turnaround: "3-7 days"
-    }
-  ];
+const PCR_ICONS = [Target, Layers, Gauge, Snowflake];
 
-  const certifications = [
-    { name: "CLIA", description: "Clinical Laboratory Improvement Amendments", status: "Certified" },
-    { name: "CAP", description: "College of American Pathologists", status: "Accredited" },
-    { name: "ISO 15189", description: "Medical Laboratory Quality Standards", status: "Compliant" },
-    { name: "AAAB", description: "American Association of Bioanalysts", status: "Member" }
-  ];
+const SectionTitle = ({ eyebrow, title, accent, copy, light }: { eyebrow: string; title: string; accent: string; copy?: string; light?: boolean }) => (
+  <motion.div {...fadeUp} className="text-center mb-14 max-w-3xl mx-auto">
+    <p className={`text-sm font-inter uppercase tracking-[0.2em] mb-3 ${light ? 'text-orange-500' : 'text-magenta-600'}`}>{eyebrow}</p>
+    <h2 className={`text-4xl lg:text-5xl font-poppins font-bold mb-5 ${light ? 'text-white' : 'text-gray-900'}`}>
+      {title} <span className="bg-gradient-primary bg-clip-text text-transparent">{accent}</span>
+    </h2>
+    {copy && <p className={`text-lg font-inter ${light ? 'text-cool-gray' : 'text-gray-600'}`}>{copy}</p>}
+  </motion.div>
+);
 
-  const clientTypes = [
-    {
-      icon: <Users className="h-8 w-8" />,
-      title: "Healthcare Providers",
-      description: "Comprehensive lab services for medical practices",
-      services: ["Routine testing", "Specialty panels", "Custom protocols", "Stat processing"]
-    },
-    {
-      icon: <Shield className="h-8 w-8" />,
-      title: "Pharmacies",
-      description: "Specialized testing for pharmacy operations",
-      services: ["Drug monitoring", "Compliance testing", "Quality control", "Regulatory support"]
-    },
-    {
-      icon: <Activity className="h-8 w-8" />,
-      title: "Wellness Centers",
-      description: "Advanced testing for optimal health programs",
-      services: ["Biomarker panels", "Nutritional testing", "Hormone analysis", "Metabolic profiling"]
-    }
-  ];
+const Marker = ({ n }: { n: number }) => (
+  <span className="inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-magenta-500 text-[10px] font-poppins font-bold text-white">{n}</span>
+);
 
-  return (
-    <>
-      <div className="pt-20">
-        {/* Hero Section */}
-        <section className="bg-gradient-dark text-off-white py-24 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-20 left-10 w-64 h-64 bg-magenta-500 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl"></div>
+const ClinicalLabServicesDetail = () => (
+  <>
+    <SEO
+      title="Clinical Lab Services - HealthSpan360 Reference Laboratory"
+      description="Clinical chemistry, molecular PCR, toxicology, allergy, and pharmacogenomic testing in one CLIA-certified laboratory in Cypress, Texas. Orders and results through StratusDX."
+    />
+    <div className="pt-20">
+      {/* Hero */}
+      <section className="bg-gradient-dark text-off-white py-24 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10" aria-hidden="true">
+          <div className="absolute top-20 left-10 w-64 h-64 bg-magenta-500 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm font-inter uppercase tracking-[0.2em] text-orange-500 mb-4">
+            HealthSpan360 Reference Laboratory
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-5xl lg:text-6xl font-poppins font-bold mb-6"
+          >
+            Clinical Lab <span className="bg-gradient-primary bg-clip-text text-transparent">Services</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="text-xl lg:text-2xl text-cool-gray font-inter leading-relaxed max-w-4xl mx-auto"
+          >
+            Clinical, molecular, toxicology, allergy, and pharmacogenomic testing in one laboratory. Order in StratusDX,
+            and get results back in StratusDX.
+          </motion.p>
+          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {LAB_STATS.map((s, i) => (
+              <motion.div
+                key={s.label}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 + i * 0.06 }}
+                className="rounded-2xl bg-white/5 ring-1 ring-white/10 px-3 py-5"
+              >
+                <p className="font-poppins font-bold text-2xl sm:text-3xl bg-gradient-primary bg-clip-text text-transparent">{s.value}</p>
+                <p className="mt-1 text-xs sm:text-sm font-inter text-cool-gray">{s.label}</p>
+              </motion.div>
+            ))}
           </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="max-w-4xl mx-auto text-center"
-            >
-              <h1 className="text-5xl lg:text-6xl font-poppins font-bold mb-6">
-                Clinical Lab <span className="bg-gradient-primary bg-clip-text text-transparent">Services</span>
-              </h1>
-              <p className="text-xl lg:text-2xl text-cool-gray font-inter leading-relaxed">
-                Molecular diagnostics, toxicology, and specialty testing for healthcare providers and pharmacies
-              </p>
-            </motion.div>
+          <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link to="/test-menu" className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-primary px-7 py-4 font-poppins font-semibold text-white hover:opacity-90">
+              Browse the test menu <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+            <Link to="/providers/specimen-collection" className="inline-flex items-center justify-center gap-2 rounded-lg bg-white/10 px-7 py-4 font-poppins font-semibold text-white ring-1 ring-white/20 hover:bg-white/15">
+              Specimen collection guide
+            </Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Lab Services */}
-        <section className="py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-gray-900 mb-6">
-                Laboratory <span className="bg-gradient-primary bg-clip-text text-transparent">Services</span>
-              </h2>
-              <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
-                Comprehensive testing capabilities with rapid turnaround times
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {labServices.map((service, index) => (
-                <motion.div
-                  key={service.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-gradient-to-br from-gray-50 to-orange-50/20 p-8 rounded-3xl hover:shadow-lg transition-shadow"
-                >
-                  <div className="bg-gradient-primary text-white p-4 rounded-xl mb-6 w-fit">
-                    {service.icon}
-                  </div>
-                  <h3 className="text-2xl font-poppins font-bold text-gray-900 mb-4">{service.title}</h3>
-                  <p className="text-gray-600 font-inter mb-6">{service.description}</p>
-                  
-                  <div className="bg-white border border-gray-200 rounded-lg p-4 mb-4">
-                    <h4 className="font-poppins font-semibold text-gray-800 mb-3">Available Tests:</h4>
-                    <div className="grid grid-cols-2 gap-2">
-                      {service.tests.map((test, idx) => (
-                        <div key={idx} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-inter text-center">
-                          {test}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-green-700 font-poppins font-semibold">Turnaround:</span>
-                      <span className="text-green-800 font-poppins font-bold">{service.turnaround}</span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+      {/* How we work */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle eyebrow="How we work" title="Lab" accent="first" copy="Every specimen is checked at the door and run on the validated platform for its discipline." />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {LAB_FIRST.map((item, i) => (
+              <motion.div key={item.title} {...fadeUp} transition={{ duration: 0.6, delay: i * 0.08 }} className="rounded-2xl bg-gradient-to-br from-gray-50 to-orange-50/30 p-7">
+                <CheckCircle className="h-8 w-8 text-magenta-500 mb-4" aria-hidden="true" />
+                <h3 className="font-poppins font-semibold text-lg text-gray-900 mb-2">{item.title}</h3>
+                <p className="font-inter text-sm text-gray-600">{item.copy}</p>
+              </motion.div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Certifications */}
-        <section className="py-24 bg-gradient-secondary text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl lg:text-5xl font-poppins font-bold mb-6">
-                Certifications & Accreditations
-              </h2>
-              <p className="text-xl text-white/80 font-inter max-w-3xl mx-auto">
-                Maintaining the highest standards of quality and regulatory compliance
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {certifications.map((cert, index) => (
-                <motion.div
-                  key={cert.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-white/10 backdrop-blur p-6 rounded-xl text-center"
-                >
-                  <div className="text-3xl font-poppins font-bold mb-2">{cert.name}</div>
-                  <div className="text-white/80 font-inter text-sm mb-3">{cert.description}</div>
-                  <div className="bg-gold-300 text-gray-900 px-3 py-1 rounded-full text-xs font-poppins font-semibold">
-                    {cert.status}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Client Types */}
-        <section className="py-24 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-gray-900 mb-6">
-                We Serve <span className="bg-gradient-primary bg-clip-text text-transparent">Healthcare</span>
-              </h2>
-              <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
-                Tailored laboratory solutions for diverse healthcare organizations
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {clientTypes.map((client, index) => (
-                <motion.div
-                  key={client.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow"
-                >
-                  <div className="bg-gradient-primary text-white p-4 rounded-xl mb-6 w-fit">
-                    {client.icon}
-                  </div>
-                  <h3 className="text-2xl font-poppins font-bold text-gray-900 mb-4">{client.title}</h3>
-                  <p className="text-gray-600 font-inter mb-6">{client.description}</p>
-                  <div className="space-y-3">
-                    {client.services.map((service, idx) => (
-                      <div key={idx} className="flex items-center space-x-3">
-                        <CheckCircle className="h-5 w-5 text-green-500 flex-shrink-0" />
-                        <span className="text-gray-700 font-inter">{service}</span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Quality Metrics */}
-        <section className="py-24 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-gray-900 mb-6">
-                Quality <span className="bg-gradient-primary bg-clip-text text-transparent">Metrics</span>
-              </h2>
-              <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
-                Measurable commitment to excellence in laboratory services
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                { metric: "99.9%", label: "Accuracy Rate", description: "Consistent precision across all tests" },
-                { metric: "24/7", label: "Support", description: "Round-the-clock technical assistance" },
-                { metric: "<2%", label: "Re-run Rate", description: "Minimal repeat testing required" },
-                { metric: "100%", label: "CLIA Compliant", description: "Full regulatory compliance" }
-              ].map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="text-center bg-gradient-to-br from-gray-50 to-orange-50/20 p-8 rounded-2xl"
-                >
-                  <div className="text-4xl font-poppins font-bold text-magenta-500 mb-2">{item.metric}</div>
-                  <div className="text-lg font-poppins font-semibold text-gray-900 mb-2">{item.label}</div>
-                  <div className="text-gray-600 font-inter text-sm">{item.description}</div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-24 bg-white">
-          <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-gray-900 mb-6">
-                Partner with Our Lab
-              </h2>
-              <p className="text-xl text-gray-600 font-inter mb-8">
-                Experience the difference of working with a fully accredited clinical laboratory
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      {/* Clinical and core lab */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            eyebrow="Clinical and core lab"
+            title="40+ tests,"
+            accent="two tubes"
+            copy="Blood chemistry, hormones, and blood counts from a gold SST and a lavender EDTA tube. Order single tests or bundled panels."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {CLINICAL_SECTIONS.map((s, i) => (
+              <motion.div key={s.id} {...fadeUp} transition={{ duration: 0.6, delay: i * 0.05 }}>
                 <Link
-                  to="/providers"
-                  className="inline-flex items-center bg-gradient-primary hover:from-magenta-600 hover:to-orange-600 text-white px-8 py-4 rounded-lg font-poppins font-semibold text-lg transition-all transform hover:scale-105"
+                  to={`/test-menu#${s.id}`}
+                  className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-200 transition-all hover:-translate-y-1 hover:shadow-lg hover:ring-magenta-500/40"
                 >
-                  Partner With Us
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <span className="font-poppins font-bold text-3xl bg-gradient-primary bg-clip-text text-transparent">{s.number}</span>
+                  <h3 className="mt-2 font-poppins font-semibold text-lg text-gray-900">{s.title}</h3>
+                  <p className="mt-1 flex-1 text-sm font-inter text-gray-600">{s.summary}</p>
+                  <p className="mt-4 inline-flex items-center gap-1 text-sm font-poppins font-medium text-magenta-600">
+                    {s.tests.length} tests <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </p>
                 </Link>
-                <Link
-                  to="/contact"
-                  className="bg-gray-100 hover:bg-gray-200 text-gray-900 px-8 py-4 rounded-lg font-poppins font-semibold text-lg transition-colors"
-                >
-                  Request Test Menu
-                </Link>
+              </motion.div>
+            ))}
+            <motion.div {...fadeUp}>
+              <Link to="/test-menu#panels" className="flex h-full flex-col justify-between rounded-2xl bg-gradient-primary p-6 text-white shadow-sm hover:opacity-95">
+                <TestTube2 className="h-8 w-8" aria-hidden="true" />
+                <div>
+                  <h3 className="mt-4 font-poppins font-semibold text-lg">13 bundled panels</h3>
+                  <p className="mt-1 text-sm font-inter text-white/90">Lipid, wellness, thyroid, hormone, diabetes, and more.</p>
+                </div>
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Molecular PCR */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle eyebrow="Molecular diagnostics" title="8 PCR" accent="panels" copy="Multiplex real-time PCR for infectious-disease targets." />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {PCR_FEATURES.map((f, i) => {
+              const Icon = PCR_ICONS[i];
+              return (
+                <motion.div key={f.title} {...fadeUp} className="rounded-2xl bg-magenta-500/5 p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-primary">
+                    <Icon className="h-5 w-5 text-white" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-poppins font-semibold text-gray-900">{f.title}</h3>
+                  <p className="mt-1 text-sm font-inter text-gray-600">{f.copy}</p>
+                </motion.div>
+              );
+            })}
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PCR_PANELS.map((p, i) => (
+              <motion.div key={p.code} {...fadeUp} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+                <div className={`flex items-end justify-between px-5 py-4 text-white ${i % 2 === 0 ? 'bg-gradient-primary' : 'bg-charcoal-500'}`}>
+                  <span className="font-poppins font-bold text-xl">{p.code}</span>
+                  <span className="text-right">
+                    <span className="block font-poppins font-bold text-3xl leading-none">{p.targets}</span>
+                    <span className="text-[10px] font-inter uppercase tracking-widest">targets</span>
+                  </span>
+                </div>
+                <div className="p-5">
+                  <p className="font-poppins font-semibold text-gray-900">{p.name}</p>
+                  <p className="mt-1 text-sm font-inter text-gray-600">{p.specimen}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <motion.div {...fadeUp} className="mt-8 rounded-2xl border-l-4 border-orange-500 bg-orange-50 p-6 sm:p-8">
+            <h3 className="font-poppins font-semibold text-xl text-magenta-700">Antimicrobial resistance markers</h3>
+            <p className="mt-2 font-inter text-gray-700">
+              Resistance genes are not ordered on their own. They run with the source-site panel on the same specimen, and each
+              panel carries the resistance targets that apply to it.
+            </p>
+            <div className="mt-5 grid md:grid-cols-3 gap-6 text-sm font-inter">
+              <div className="md:col-span-2">
+                <p className="font-poppins font-semibold text-gray-900">UTI and Wound panels · 11 genes</p>
+                <p className="mt-1 text-gray-700">{AMR_GENES.utiWound}</p>
               </div>
-            </motion.div>
+              <div className="space-y-4">
+                <div>
+                  <p className="font-poppins font-semibold text-gray-900">Respiratory Pathogen Panel · 1 gene</p>
+                  <p className="mt-1 text-gray-700">{AMR_GENES.respiratory}</p>
+                </div>
+                <div>
+                  <p className="font-poppins font-semibold text-gray-900">STI, VAG, HPV, GI, Nail / Fungal</p>
+                  <p className="mt-1 text-gray-700">No resistance targets</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Toxicology */}
+      <section className="py-24 bg-gradient-dark text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle light eyebrow="Toxicology by LC-MS/MS" title="Urine and oral fluid" accent="drug testing" copy="Each analyte is reported as Detected or Not Detected against its cutoff, with quantitative values for detected analytes." />
+          <div className="grid lg:grid-cols-2 gap-6">
+            {TOXICOLOGY.map((t, i) => {
+              const classes = i === 0 ? TOX_CLASSES.urine : TOX_CLASSES.oral;
+              return (
+                <motion.div key={t.name} {...fadeUp} className="rounded-3xl bg-white/5 p-8 ring-1 ring-white/10">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${i === 0 ? 'bg-gradient-primary' : 'bg-white/10'}`}>
+                        <FlaskConical className="h-6 w-6" aria-hidden="true" />
+                      </span>
+                      <h3 className="font-poppins font-semibold text-2xl">{t.name}</h3>
+                    </div>
+                    <p className="text-right">
+                      <span className="block font-poppins font-bold text-5xl bg-gradient-primary bg-clip-text text-transparent">{t.analytes}</span>
+                      <span className="text-xs font-inter uppercase tracking-widest text-cool-gray">analytes</span>
+                    </p>
+                  </div>
+                  <p className="mt-5 text-sm font-inter text-cool-gray">{t.method} {t.specimen}</p>
+                  <ul className="mt-6 flex flex-wrap gap-2">
+                    {classes.map((c) => (
+                      <li key={c} className="rounded-full bg-white/10 px-3 py-1 text-xs font-inter">{c}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              );
+            })}
           </div>
-        </section>
-      </div>
-      <CalendlySection />
-    </>
-  );
-};
+          <motion.div {...fadeUp} className="mt-8 flex flex-col md:flex-row gap-4 items-start md:items-center rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
+            <ClipboardList className="h-8 w-8 flex-none text-orange-500" aria-hidden="true" />
+            <p className="font-inter text-off-white">
+              <strong className="font-poppins">List current medications on the requisition.</strong> The report marks each
+              detected or expected drug as <strong>Consistent</strong> or <strong>Inconsistent</strong> with that list.
+            </p>
+            <Link to="/test-menu#specialty" className="md:ml-auto flex-none inline-flex items-center gap-1 font-poppins font-medium text-orange-500 hover:text-orange-600">
+              Toxicology on the test menu <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Also in the lab */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle eyebrow="Also in the lab" title="Allergy and" accent="pharmacogenomics" />
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              { value: '300', unit: 'allergens', title: 'ALEX³ Allergy Xplorer', copy: 'Specific IgE to 300 allergens plus total IgE from one serum specimen.', to: '/services/allergy-testing' },
+              { value: '35', unit: 'genes', title: 'Comprehensive PGx panel', copy: 'One buccal swab, ordered once. Results across 14 drug categories.', to: '/services/genetic-testing' },
+            ].map((c) => (
+              <motion.div key={c.title} {...fadeUp}>
+                <Link to={c.to} className="group flex items-center gap-6 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-gray-200 hover:shadow-lg">
+                  <p className="text-center">
+                    <span className="block font-poppins font-bold text-5xl bg-gradient-primary bg-clip-text text-transparent">{c.value}</span>
+                    <span className="text-xs font-inter uppercase tracking-widest text-gray-500">{c.unit}</span>
+                  </p>
+                  <div className="flex-1">
+                    <h3 className="font-poppins font-semibold text-xl text-gray-900">{c.title}</h3>
+                    <p className="mt-1 font-inter text-gray-600">{c.copy}</p>
+                  </div>
+                  <ArrowRight className="h-6 w-6 text-magenta-500 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Order to result */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle eyebrow="From order to result" title="Six steps," accent="one system" copy="Orders and results both live in StratusDX." />
+          <ol className="grid sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {ORDER_TO_RESULT.map((s, i) => (
+              <motion.li key={s.title} {...fadeUp} transition={{ duration: 0.6, delay: i * 0.06 }} className="relative rounded-2xl bg-gradient-to-br from-gray-50 to-magenta-500/5 p-5 text-center">
+                <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-gradient-primary font-poppins font-bold text-white">{i + 1}</span>
+                <p className="mt-3 font-poppins font-semibold text-gray-900">{s.title}</p>
+                <p className="mt-1 text-xs font-inter text-gray-600">{s.copy}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Reading the report */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionTitle eyebrow="Reading the report" title="Every result," accent="in context" copy="Each final report carries the patient, provider, and practice details, the collection and receipt times, and each ordered test grouped under its panel." />
+          <div className="grid lg:grid-cols-5 gap-8 items-start">
+            <motion.div {...fadeUp} className="lg:col-span-3 rounded-2xl bg-white p-6 shadow-lg ring-1 ring-gray-200 overflow-x-auto">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-gray-200 pb-3">
+                <div>
+                  <p className="font-poppins font-bold text-gray-900">Final Report</p>
+                  <p className="text-xs font-inter text-gray-500">HealthSpan360 · {LAB_FACTS.address}</p>
+                </div>
+                <p className="flex items-center gap-2 text-xs font-inter text-gray-500">Accession · Collected · Received <Marker n={1} /></p>
+              </div>
+              <table className="mt-3 w-full min-w-[520px] text-left text-sm font-inter">
+                <thead className="text-xs text-gray-500">
+                  <tr>{['Test Name', 'Result', 'Units', 'Flag', 'Reference Range'].map((h) => <th key={h} className="py-2 font-poppins font-semibold">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  <tr><td colSpan={5} className="pt-2 font-poppins font-semibold text-gray-900"><span className="inline-flex items-center gap-2">Standard Lipid Panel <Marker n={2} /></span></td></tr>
+                  <tr><td colSpan={5} className="pb-1 text-xs italic text-gray-500"><span className="inline-flex items-center gap-2">Sample Type: Serum, SST <Marker n={3} /></span></td></tr>
+                  <tr>
+                    <td className="py-1">Triglycerides</td><td>165</td><td>mg/dL</td>
+                    <td><span className="inline-flex items-center gap-2 font-semibold text-orange-600">High <Marker n={5} /></span></td>
+                    <td><span className="inline-flex items-center gap-2">10 – 149 <Marker n={4} /></span></td>
+                  </tr>
+                  <tr><td colSpan={5} className="pb-2 text-xs italic text-gray-500"><span className="inline-flex items-center gap-2">(150–199 mg/dL) Borderline High · (200–499 mg/dL) High · (≥500 mg/dL) Very High <Marker n={6} /></span></td></tr>
+                  <tr>
+                    <td className="py-1">TG/HDL Ratio</td><td>2.80</td><td><span className="inline-flex items-center gap-2">Calc <Marker n={7} /></span></td><td /><td>&lt;2.0</td>
+                  </tr>
+                  <tr><td colSpan={5} className="pt-3 font-poppins font-semibold text-gray-900">Comprehensive Metabolic Panel, CMP</td></tr>
+                  <tr>
+                    <td className="py-1">Potassium</td><td>6.9</td><td>mmol/L</td>
+                    <td><span className="inline-flex items-center gap-2 font-bold text-red-600">Critical high <Marker n={8} /></span></td><td>3.5 – 5.1</td>
+                  </tr>
+                  <tr><td colSpan={5} className="pb-2 text-xs italic text-gray-500">Critical reported to the clinic contact by phone; date, time, and recipient documented on the report.</td></tr>
+                </tbody>
+              </table>
+              <p className="mt-2 flex items-center gap-2 border-t border-gray-200 pt-3 text-xs font-inter text-gray-500">CLIA {LAB_FACTS.clia} · Medical Director · Page x of y <Marker n={9} /></p>
+              <p className="mt-3 text-right text-[11px] italic font-inter text-gray-400">Illustrative values only; not patient data.</p>
+            </motion.div>
+            <ol className="lg:col-span-2 grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              {REPORT_KEY.map((k) => (
+                <li key={k.n} className="flex gap-3">
+                  <Marker n={k.n} />
+                  <p className="text-sm font-inter text-gray-700"><strong className="font-poppins text-gray-900">{k.title}.</strong> {k.copy}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div {...fadeUp} className="rounded-3xl bg-gradient-primary p-10 sm:p-14 text-white text-center">
+            <ShieldCheck className="mx-auto h-12 w-12" aria-hidden="true" />
+            <h2 className="mt-4 text-3xl lg:text-4xl font-poppins font-bold">Partner with our lab</h2>
+            <p className="mt-3 text-lg font-inter text-white/90">CLIA #{LAB_FACTS.clia} · Cypress, Texas · {LAB_FACTS.phone}</p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+              <Link to="/providers" className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-4 font-poppins font-semibold text-magenta-600 hover:bg-off-white">
+                Become a provider <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+              <Link to="/test-menu" className="inline-flex items-center justify-center gap-2 rounded-lg bg-white/15 px-7 py-4 font-poppins font-semibold text-white ring-1 ring-white/40 hover:bg-white/25">
+                <Microscope className="h-5 w-5" aria-hidden="true" /> See the test menu
+              </Link>
+            </div>
+          </motion.div>
+          <p className="mt-6 text-center text-xs font-inter text-gray-500">
+            This page describes the laboratory&apos;s test offerings and specimen requirements. It does not provide medical
+            advice. Test selection and the interpretation of results are the responsibility of the ordering provider.
+          </p>
+        </div>
+      </section>
+    </div>
+    <CalendlySection />
+  </>
+);
 
 export default ClinicalLabServicesDetail;
