@@ -18,7 +18,7 @@ const SEO: React.FC<SEOProps> = ({
   ogType = 'website',
   canonical
 }) => {
-  const siteUrl = 'https://www.healthspan360.com';
+  const siteUrl = 'https://hs360.co';
   const fullTitle = title.includes('HealthSpan360') ? title : `${title} | HealthSpan360`;
   const canonicalUrl = canonical || `${siteUrl}${window.location.pathname}`;
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;

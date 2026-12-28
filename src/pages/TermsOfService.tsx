@@ -328,7 +328,7 @@ const TermsOfService = () => {
                 <div className="space-y-4 text-white">
                   <div>
                     <h3 className="font-poppins font-bold text-xl mb-2">HealthSpan360 LLC</h3>
-                    <p className="font-inter">16922 Telge Rd., Suite 2</p>
+                    <p className="font-inter">16922 Telge Rd., Suite 2K</p>
                     <p className="font-inter">Cypress, TX 77429</p>
                   </div>
                   
